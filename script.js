@@ -119,34 +119,6 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll("main section[id]").forEach(s => observer.observe(s));
 
-/* ---------- Contact form (mock-up: validates only, sends nothing) ---------- */
-const form = document.getElementById("contact-form");
-const rules = {
-  name: v => v.trim().length >= 2,
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) && v.trim().length <= 254,
-  query: v => v.trim().length >= 5,
-};
-function check(field) {
-  const ok = rules[field.name](field.value);
-  field.classList.toggle("invalid", !ok);
-  form.querySelector(`.err[data-for="${field.name}"]`).classList.toggle("show", !ok);
-  return ok;
-}
-const honeypot = document.getElementById("website");
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  // a bot filled the hidden spam-trap field: act as if sent, do nothing
-  if (honeypot && honeypot.value) { form.reset(); document.getElementById("form-success").hidden = false; return; }
-  const fields = [...form.querySelectorAll("[required]")];
-  const allOk = fields.map(check).every(Boolean);
-  if (!allOk) { form.querySelector(".invalid").focus(); return; }
-  document.getElementById("form-success").hidden = false;
-  form.reset();
-});
-form.querySelectorAll("[required]").forEach(f =>
-  f.addEventListener("blur", () => { if (f.value) check(f); })
-);
-
 /* ---------- Header + hero share one drawing ----------
    Treat header + hero as one tall box, work out how the drawing "covers"
    it, then give the header the top strip and the hero the rest. The header

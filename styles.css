@@ -261,43 +261,12 @@ h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
 .events-empty { text-align: center; padding: 24px; opacity: .8; }
 
 /* ---------- Contact ---------- */
+.contact-wrap > p { max-width: 38em; }
 .details { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 28px 0 0; }
 .details dt { font-family: var(--f-head); font-weight: 700; text-transform: var(--head-case); letter-spacing: .05em; font-size: .9rem; padding-top: 2px; }
 .details dd { margin: 0; overflow-wrap: anywhere; }
 .tbc { color: var(--muted); font-style: italic; }
 .details address { font-style: normal; }
-/* spam trap: off-screen for people, still visible to bots */
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.contact-form { position: relative; }
-
-.contact-form {
-  background: var(--card);
-  padding: 28px;
-  border-radius: 18px;
-  box-shadow: 0 12px 30px -20px rgba(0,0,0,.35);
-  display: grid;
-}
-.contact-form label {
-  font-family: var(--f-head); font-weight: 700;
-  text-transform: var(--head-case); letter-spacing: .05em; font-size: .9rem;
-  margin: 14px 0 6px;
-}
-.contact-form label:first-child { margin-top: 0; }
-.contact-form input, .contact-form textarea {
-  font: inherit; color: var(--ink);
-  background: var(--paper);
-  border: 2px solid transparent;
-  border-radius: 10px;
-  padding: 12px 14px;
-  width: 100%;
-  resize: vertical;
-}
-.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
-.contact-form .invalid { border-color: #c0392b; }
-.err { color: #c0392b; display: none; margin-top: 4px; }
-.err.show { display: block; }
-.contact-form .btn { justify-self: start; margin-top: 22px; }
-.form-success { margin: 16px 0 0; padding: 12px 14px; background: var(--paper); border-left: 4px solid var(--accent); border-radius: 6px; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #fff; }
